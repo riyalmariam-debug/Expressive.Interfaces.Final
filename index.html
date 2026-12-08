@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="An experimental six-scene interface about pressure, pause, and choosing your own pace.">
+        <title>
+            Move at Your Own Pace
+        </title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer>
+        </script>
+    </head>
+    <body>
+        <header class="frame">
+            <span class="signature">
+                Mariam Riyal
+            </span>
+            <span class="project-label">
+                An experiment in moving differently
+            </span>
+            <button class="quiet" id="motionToggle" type="button" aria-pressed="false">
+                Reduce motion
+            </button>
+        </header>
+        <main id="experience" aria-label="Move at Your Own Pace, an interactive experience">
+            <section class="scene arrival active" id="scene-0" aria-labelledby="title-0">
+                <div class="arrival-copy">
+                    <p class="eyebrow">
+                        The interface is the message
+                    </p>
+                    <h1 id="title-0" tabindex="-1">
+                        Everyone says
+                        <br>
+                        <em>
+                            move.
+                        </em>
+                    </h1>
+                    <p class="lead">
+                        What if the next move
+                        <br>
+                        began with a pause?
+                    </p>
+                </div>
+                <button id="enter" type="button" class="portal" aria-label="Enter the experience">
+                    <span class="portal-orbit" aria-hidden="true">
+                    </span>
+                    <span class="portal-inner">
+                        <span class="portal-caption">
+                            Your pace
+                        </span>
+                        <span class="portal-word">
+                            Begin
+                        </span>
+                        <span class="portal-note">
+                            Step inside the circle
+                        </span>
+                    </span>
+                </button>
+                <p class="scene-note">
+                    Six moments. No finish line to race toward.
+                </p>
+            </section>
+            <section class="scene pressure" id="scene-1" aria-labelledby="title-1" hidden>
+                <div id="pressureField" aria-hidden="true">
+                    <span class="pressure-word p1">
+                        KEEP UP
+                    </span>
+                    <span class="pressure-word p2">
+                        DON’T MISS OUT
+                    </span>
+                    <span class="pressure-word p3">
+                        WHAT’S NEXT?
+                    </span>
+                    <span class="pressure-word p4">
+                        MOVE FASTER
+                    </span>
+                    <span class="pressure-word p5">
+                        EVERYONE ELSE IS
+                    </span>
+                    <span class="pressure-word p6">
+                        YOU’RE LATE
+                    </span>
+                </div>
+                <div class="center-copy">
+                    <p class="eyebrow">
+                        Pressure
+                    </p>
+                    <h2 id="title-1" tabindex="-1">
+                        Whose pace
+                        <br>
+                        are you keeping?
+                    </h2>
+                    <p>
+                        Move your pointer, move a finger, or use the slider.
+                        <br>
+                        The more you chase, the louder the page becomes.
+                    </p>
+                    <label class="slider-label" for="pressureInput">
+                        Explore the pressure
+                        <output id="pressureValue">
+                            0%
+                        </output>
+                    </label>
+                    <input id="pressureInput" type="range" min="0" max="100" value="0" aria-label="Pressure intensity">
+                    <button id="leavePressure" type="button" class="action">
+                        Step out of the rush
+                    </button>
+                </div>
+                <div class="pressure-meter" aria-hidden="true">
+                    <span id="pressureMeter">
+                    </span>
+                </div>
+                <p class="scene-note">
+                    The words are fictional pressures, not a real deadline.
+                </p>
+            </section>
+            <section class="scene pause" id="scene-2" aria-labelledby="title-2" hidden>
+                <div class="pause-copy">
+                    <p class="eyebrow">
+                        Pause
+                    </p>
+                    <h2 id="title-2" tabindex="-1">
+                        Nothing to chase.
+                        <br>
+                        <em>
+                            Stay a moment.
+                        </em>
+                    </h2>
+                    <p>
+                        Press and hold the circle for three seconds.
+                        <br>
+                        Let staying still become a way forward.
+                    </p>
+                </div>
+                <button id="holdButton" type="button" class="hold-circle" aria-label="Hold to pause for three seconds">
+                    <svg viewbox="0 0 220 220" aria-hidden="true">
+                        <circle class="hold-track" cx="110" cy="110" r="99" />
+                        <circle id="holdProgress" cx="110" cy="110" r="99" />
+                    </svg>
+                    <span>
+                        <strong id="holdLabel">
+                            Hold here
+                        </strong>
+                        <small id="holdSeconds">
+                            0.0 / 3 seconds
+                        </small>
+                    </span>
+                </button>
+                <div class="pause-bottom">
+                    <p id="holdStatus" role="status">
+                        Release whenever you want. There is no penalty.
+                    </p>
+                    <button id="skipHold" class="text-button" type="button">
+                        Continue without holding
+                    </button>
+                </div>
+            </section>
+            <section class="scene reveal" id="scene-3" aria-labelledby="title-3" hidden>
+                <div class="reveal-heading">
+                    <p class="eyebrow">
+                        Notice
+                    </p>
+                    <h2 id="title-3" tabindex="-1">
+                        Some things appear
+                        <br>
+                        when you pay attention.
+                    </h2>
+                    <p>
+                        Move the light across the field, tap a faint phrase,
+                        <br>
+                        or use Tab and Enter to uncover it.
+                    </p>
+                </div>
+                <div id="revealField" class="reveal-field" aria-label="Three phrases to discover">
+                    <div id="spotlight" aria-hidden="true">
+                    </div>
+                    <button type="button" class="reveal-word r1" id="timePhrase" aria-label="Reveal the first phrase">
+                        You have time.
+                    </button>
+                    <button type="button" class="reveal-word r2" id="needsPhrase" aria-label="Reveal the second phrase">
+                        Your needs matter.
+                    </button>
+                    <button type="button" class="reveal-word r3" id="pacePhrase" aria-label="Reveal the third phrase">
+                        A pace of your own.
+                    </button>
+                </div>
+                <div class="reveal-bottom">
+                    <p id="discoveryStatus" role="status">
+                        0 of 3 phrases uncovered
+                    </p>
+                    <button type="button" id="leaveReveal" class="action" disabled>
+                        Follow what matters
+                    </button>
+                </div>
+            </section>
+            <section class="scene choose" id="scene-4" aria-labelledby="title-4" hidden>
+                <div class="choose-heading">
+                    <p class="eyebrow">
+                        Choose
+                    </p>
+                    <h2 id="title-4" tabindex="-1">
+                        What do you want
+                        <br>
+                        to move toward?
+                    </h2>
+                    <p>
+                        Choose a word in the constellation.
+                        <br>
+                        There is no correct answer.
+                    </p>
+                </div>
+                <div class="constellation" role="group" aria-label="Choose what matters to you">
+                    <div class="constellation-lines" aria-hidden="true">
+                    </div>
+                    <button type="button" class="value v1" id="clarityButton" aria-pressed="false">
+                        <span>
+                            Clarity
+                        </span>
+                        <small>
+                            Room to understand
+                        </small>
+                    </button>
+                    <button type="button" class="value v2" id="spaceButton" aria-pressed="false">
+                        <span>
+                            Space
+                        </span>
+                        <small>
+                            Room to breathe
+                        </small>
+                    </button>
+                    <button type="button" class="value v3" id="belongingButton" aria-pressed="false">
+                        <span>
+                            Belonging
+                        </span>
+                        <small>
+                            Room to be yourself
+                        </small>
+                    </button>
+                    <button type="button" class="value v4" id="freedomButton" aria-pressed="false">
+                        <span>
+                            Freedom
+                        </span>
+                        <small>
+                            Room to choose
+                        </small>
+                    </button>
+                </div>
+                <div class="choose-bottom">
+                    <p id="choiceStatus" role="status">
+                        Choose the word that feels right for you.
+                    </p>
+                    <button id="finish" class="action" type="button" disabled>
+                        Carry this forward
+                    </button>
+                </div>
+            </section>
+            <section class="scene release" id="scene-5" aria-labelledby="title-5" hidden>
+                <div class="release-orbit" aria-hidden="true">
+                    <span class="ring-one">
+                    </span>
+                    <span class="ring-two">
+                    </span>
+                    <span class="ring-three">
+                    </span>
+                </div>
+                <div class="release-copy">
+                    <p class="eyebrow">
+                        A move of your own
+                    </p>
+                    <h2 id="title-5" tabindex="-1">
+                        Move with
+                        <br>
+                        <em id="finalWord">
+                            clarity.
+                        </em>
+                    </h2>
+                    <p id="finalMessage">
+                        You can take time to understand what matters before deciding where to go.
+                    </p>
+                    <p class="journey-receipt" id="journeyReceipt">
+                    </p>
+                    <button id="restart" type="button" class="text-button">
+                        Experience it again
+                    </button>
+                </div>
+                <p class="scene-note">
+                    A move can be a new address, a new direction, or choosing to stay.
+                </p>
+            </section>
+        </main>
+        <footer class="frame">
+            <button class="quiet" id="back" type="button" hidden>
+                Previous moment
+            </button>
+            <span id="stageLabel">
+                Arrival · 1 of 6
+            </span>
+            <button class="quiet" id="helpButton" type="button" aria-expanded="false" aria-controls="helpPanel">
+                How to explore
+            </button>
+        </footer>
+        <aside id="helpPanel" hidden aria-label="Exploration help">
+            <h2>
+                Explore at your own pace
+            </h2>
+            <p>
+                Follow each scene’s instruction. Every gesture also has a button or keyboard alternative. Tab moves between controls; Enter activates them. On the pause circle, hold Space or Enter, or choose Continue without holding.
+            </p>
+            <p>
+                Use Previous moment to revisit a scene. Reduce motion removes continuous animation. Your choices stay only while this page is open. Nothing is sent or stored.
+            </p>
+            <button id="closeHelp" type="button" class="action">
+                Close help
+            </button>
+        </aside>
+        <p id="sceneAnnouncement" class="sr-only" role="status" aria-live="polite">
+        </p>
+    </body>
+</html>
